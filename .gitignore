@@ -117,4 +117,10 @@ yarn-error.log*
 /.env
 /.env.local
 
+# Ignore temporary/untracked .utmp folder(s)
+# - /.utmp/ ignores a top-level .utmp folder
+# - .utmp/ ignores any .utmp folder anywhere in the tree
+/.utmp/
+.utmp/
+
 # End of file
