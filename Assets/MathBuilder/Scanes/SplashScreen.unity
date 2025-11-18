@@ -443,7 +443,7 @@ MonoBehaviour:
   splashDuration: 2
   nextSceneName: MainMenu
   fadeCanvas: {fileID: 1248384939}
-  fadeDuration: 1.5
+  fadeDuration: 2
 --- !u!4 &1188369294
 Transform:
   m_ObjectHideFlags: 0
