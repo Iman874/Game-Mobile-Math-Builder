@@ -60,6 +60,11 @@ mono_crash.*
 /Library/PackageManager/
 /Library/ScriptAssemblies/
 
+/Assets/ExternalDependencyManager
+/Assets/Firebase/
+/Assets/Editor Default Resources/
+/Assets/GeneratedLocalRepo/
+
 # Builds
 *.apk
 *.aab

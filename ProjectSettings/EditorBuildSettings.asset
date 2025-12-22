@@ -12,11 +12,20 @@ EditorBuildSettings:
     path: Assets/MathBuilder/Scanes/SplashScreen.unity
     guid: 2dcb1c1b028779147a0c6f5fe3598064
   - enabled: 1
+    path: Assets/MathBuilder/Scanes/Login.unity
+    guid: 4feec85aa8d23f44e9d32a0267e77ee1
+  - enabled: 1
     path: Assets/MathBuilder/Scanes/MainMenu.unity
     guid: 44bbab26495057b4580120f1ce5fea81
   - enabled: 1
     path: Assets/MathBuilder/Scanes/Level.unity
     guid: 6533efba0a3d39c478e4a21ef109a916
+  - enabled: 1
+    path: Assets/MathBuilder/Scanes/ModeTeacher.unity
+    guid: dd03885e5525d5c49bc25f4c0ba7eb97
+  - enabled: 1
+    path: Assets/MathBuilder/Scanes/MainMenuLevel.unity
+    guid: 360842c91e21148499658003c25ae559
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

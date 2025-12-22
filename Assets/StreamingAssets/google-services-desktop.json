@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "15574598870",
+    "project_id": "mathbuilder-8971a",
+    "storage_bucket": "mathbuilder-8971a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:15574598870:android:d00ead828f611e1ecbf577",
+        "android_client_info": {
+          "package_name": "com.myproject.mathbuilder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOwEMKiWOx4N69gvPSMALngde1L6n5YUE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

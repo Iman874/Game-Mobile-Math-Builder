@@ -9,4 +9,9 @@ public class ButtonNextLevel : MonoBehaviour
     {
         controller.GoToNextLevel();
     }
+
+    public void OnMainMenuButtonPressed()
+    {
+        controller.GoToMainMenu();
+    }
 }

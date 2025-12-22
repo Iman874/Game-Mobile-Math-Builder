@@ -14,7 +14,7 @@ public class Soal
 public class LevelData
 {
     public int level;
-    public string reward;
+    public int reward;
     public string materi;
     public List<Soal> soal = new List<Soal>();
 }

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id">
+  <string name="gcm_defaultSenderId" translatable="false">15574598870</string>
+  <string name="google_storage_bucket" translatable="false">mathbuilder-8971a.firebasestorage.app</string>
+  <string name="project_id" translatable="false">mathbuilder-8971a</string>
+  <string name="google_api_key" translatable="false">AIzaSyDOwEMKiWOx4N69gvPSMALngde1L6n5YUE</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDOwEMKiWOx4N69gvPSMALngde1L6n5YUE</string>
+  <string name="google_app_id" translatable="false">1:15574598870:android:d00ead828f611e1ecbf577</string>
+</resources>

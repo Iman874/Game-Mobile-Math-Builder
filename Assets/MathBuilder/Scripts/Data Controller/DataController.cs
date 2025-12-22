@@ -13,6 +13,9 @@ public class DataController : MonoBehaviour
     private ConnectToDatabase connector;
     public Dictionary<int, LevelData> allLevels = new Dictionary<int, LevelData>();
 
+    // Cache pertanyaan dari Firebase
+    private List<AnswerModel> firebaseQuestions = new List<AnswerModel>();
+
     // AUTO-SPAWN sebelum scene mulai
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void AutoCreate()
@@ -55,23 +58,64 @@ public class DataController : MonoBehaviour
 
     private async void Start()
     {
+        // 1. Fetch semua data soal dari Firebase
+        if (connector != null)
+        {
+            var data = await connector.GetAllQuestions();
+            if (data != null)
+            {
+                firebaseQuestions = data;
+                Debug.Log($"[DataController] Loaded {firebaseQuestions.Count} questions from Firebase.");
+            }
+            else
+            {
+                Debug.LogWarning("[DataController] Failed to load from Firebase or empty. Using Dummy Data.");
+            }
+        }
+
+        // 2. Load Level (Map data ke LevelData)
         for (int i = 1; i <= 3; i++)
         {
-            await LoadLevel(i);
+             LoadLevel(i);
         }
 
         // Beri sinyal bahwa semua data siap
         OnDataLoaded?.Invoke();
     }
 
-    private async System.Threading.Tasks.Task LoadLevel(int level)
+    private void LoadLevel(int level)
     {
-        string result = await connector.GetLevelData(level);
+        // 1. Ambil Template Dummy (untuk Reward, Materi, dll)
+        LevelData levelData = DummyData(level);
 
-        if (string.IsNullOrEmpty(result))
-            allLevels[level] = DummyData(level);
+        if (levelData == null) return; // Level tidak valid
+
+        // 2. Filter pertanyaan dari Firebase untuk level ini
+        List<AnswerModel> levelQuestions = firebaseQuestions.FindAll(x => x.level == level);
+
+        // 3. Jika ada data dari Firebase, override soal dummy
+        if (levelQuestions.Count > 0)
+        {
+            levelData.soal.Clear(); // Hapus soal dummy
+            
+            foreach (var q in levelQuestions)
+            {
+                Soal newSoal = new Soal();
+                newSoal.pertanyaan = q.pertanyaan;
+                newSoal.opsi = new List<string>(q.opsi);
+                newSoal.jawaban = q.jawaban; // Teks penuh
+                // newSoal.abjad = q.abjad; // Jika Class Soal perlu diupdate nanti
+                
+                levelData.soal.Add(newSoal);
+            }
+            Debug.Log($"[DataController] Level {level} menggunakan data dari Firebase ({levelQuestions.Count} soal).");
+        }
         else
-            allLevels[level] = JsonUtility.FromJson<LevelData>(result);
+        {
+            Debug.Log($"[DataController] Level {level} menggunakan DUMMY data.");
+        }
+
+        allLevels[level] = levelData;
     }
 
         private LevelData DummyData(int level)
@@ -81,7 +125,7 @@ public class DataController : MonoBehaviour
             return new LevelData
             {
                 level = 1,
-                reward = "Membangun perumahan kecil",
+                reward = 0, // Membangun perumahan kecil
                 soal = new List<Soal>
                 {
                     new Soal {
@@ -114,7 +158,7 @@ public class DataController : MonoBehaviour
             return new LevelData
             {
                 level = 2,
-                reward = "Membangun komplek gedung kecil",
+                reward = 1, // Membangun komplek gedung kecil
                 soal = new List<Soal>
                 {
                     new Soal {
@@ -147,7 +191,7 @@ public class DataController : MonoBehaviour
             return new LevelData
             {
                 level = 3,
-                reward = "Membangun Sekolah",
+                reward = 2, // Membangun Sekolah
                 soal = new List<Soal>
                 {
                     new Soal {

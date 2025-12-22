@@ -4,7 +4,7 @@ public static class AnswerSave
 {
     public static void SaveAnswer(int soalIndex, int userChoice)
     {
-        string sessionId = PlayerPrefs.GetString(SessionManager.CURRENT_SESSION_KEY);
+        string sessionId = SessionManager.GetCurrentSessionId();
         string userId = GameSave.GetOrCreateUserID();
 
         string answerId = $"answer_{userId}_{sessionId}_{soalIndex}";
